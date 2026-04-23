@@ -1,0 +1,168 @@
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0;
+    padding:24px;
+    box-sizing:border-box;
+}
+
+/* Glass container */
+.container{
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    padding:40px;
+    border-radius:16px;
+    width:min(100%, 360px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    border:1px solid rgba(255,255,255,0.2);
+    color:white;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    font-weight:600;
+}
+
+/* Input group */
+.input-group{
+    margin-bottom:18px;
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    font-size:13px;
+    margin-bottom:6px;
+    opacity:0.9;
+}
+
+/* Inputs */
+input, textarea{
+    padding:12px;
+    border-radius:8px;
+    border:none;
+    outline:none;
+    font-size:14px;
+    background: rgba(255,255,255,0.2);
+    color:white;
+    transition: all 0.25s ease;
+}
+
+/* Placeholder */
+input::placeholder,
+textarea::placeholder{
+    color: rgba(255,255,255,0.6);
+}
+
+/* Focus effect */
+input:focus,
+textarea:focus{
+    background: rgba(255,255,255,0.3);
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.3);
+}
+
+/* Textarea */
+textarea{
+    resize:none;
+    height:110px;
+}
+
+/* Button */
+button{
+    background: linear-gradient(135deg,#00c6ff,#0072ff);
+    color:white;
+    border:none;
+    padding:14px;
+    border-radius:8px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition: all 0.3s ease;
+    width:100%;
+}
+
+/* Button hover */
+button:hover{
+    transform: translateY(-2px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.25);
+}
+
+/* Disabled button */
+button:disabled{
+    opacity:0.6;
+    cursor:not-allowed;
+}
+
+/* Error text */
+.error{
+    color:#ff6b6b;
+    font-size:12px;
+    margin-top:4px;
+}
+
+/* Honeypot */
+.hp-field{
+    position:absolute;
+    left:-9999px;
+    width:1px;
+    height:1px;
+    opacity:0;
+}
+
+/* Form status */
+.form-status{
+    min-height:18px;
+    margin:10px 0 6px;
+    font-size:13px;
+    color:rgba(255,255,255,0.8);
+}
+
+.form-status.success{
+    color:#7dffa0;
+}
+
+.form-status.error{
+    color:#ff7b7b;
+}
+
+/* Toast (from previous JS) */
+.toast{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    padding:12px 20px;
+    border-radius:8px;
+    color:white;
+    font-size:14px;
+    animation: fadeIn 0.3s ease;
+}
+
+.toast.success{
+    background:#28a745;
+}
+
+.toast.error{
+    background:#dc3545;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform: translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px){
+    .container{
+        padding:24px;
+    }
+}

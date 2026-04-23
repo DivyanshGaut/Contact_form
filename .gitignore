@@ -1,0 +1,20 @@
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Composer dependencies and local installer artifacts
+/vendor/
+/composer.phar
+/composer-setup.php
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Temporary scratch files
+*.tmp
+*.log

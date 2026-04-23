@@ -1,0 +1,1729 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 1971 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+(Contact Form Project Viva Notes) Tj
+T*
+() Tj
+T*
+(1. Project Overview) Tj
+T*
+() Tj
+T*
+(This project is a secure web-based contact form built with PHP, HTML, CSS, and JavaScript.) Tj
+T*
+(It allows a visitor to enter their name, email, subject, and message, then submit that data) Tj
+T*
+(to the server. The server validates the request, checks multiple anti-bot and anti-abuse) Tj
+T*
+(mechanisms, and sends the message to a configured email address.) Tj
+T*
+() Tj
+T*
+(The project is intentionally small and focused. It does not use a database, framework, or) Tj
+T*
+(admin panel. Instead, it demonstrates how a lightweight PHP application can still implement) Tj
+T*
+(important security and usability features such as CSRF protection, rate limiting, CAPTCHA,) Tj
+T*
+(server-side validation, and SMTP-based mail delivery.) Tj
+T*
+() Tj
+T*
+(2. Problem Statement) Tj
+T*
+() Tj
+T*
+(Many portfolio or small business websites need a contact form so users can send inquiries) Tj
+T*
+(directly from the site. A basic form is easy to create, but an insecure form can suffer) Tj
+T*
+(from:) Tj
+T*
+() Tj
+T*
+(- spam submissions) Tj
+T*
+(- bot attacks) Tj
+T*
+(- forged requests) Tj
+T*
+(- invalid or malicious input) Tj
+T*
+(- email delivery failures) Tj
+T*
+() Tj
+T*
+(This project solves that by combining frontend validation, backend validation,) Tj
+T*
+(configuration-based email delivery, and multiple layers of security.) Tj
+T*
+() Tj
+T*
+(3. Main Objective) Tj
+T*
+() Tj
+T*
+(The main objective of this project is to build a contact form that is:) Tj
+T*
+() Tj
+T*
+(- easy for users to fill) Tj
+T*
+(- visually modern and responsive) Tj
+T*
+(- secure against common abuse) Tj
+T*
+(- configurable for local development and deployment) Tj
+T*
+(- capable of sending mail through SMTP using PHPMailer) Tj
+T*
+() Tj
+T*
+(4. Tech Stack) Tj
+T*
+() Tj
+T*
+(Frontend) Tj
+T*
+() Tj
+T*
+(- HTML5) Tj
+T*
+(- CSS3) Tj
+T*
+(- Vanilla JavaScript) Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 1 of 16) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Length 1608 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+() Tj
+T*
+(Backend) Tj
+T*
+() Tj
+T*
+(- PHP) Tj
+T*
+(- PHP Sessions) Tj
+T*
+(- PHPMailer via Composer) Tj
+T*
+() Tj
+T*
+(Security / External Services) Tj
+T*
+() Tj
+T*
+(- Google reCAPTCHA v2) Tj
+T*
+(- CSRF token protection) Tj
+T*
+(- Honeypot field) Tj
+T*
+(- Session-based rate limiting) Tj
+T*
+() Tj
+T*
+(Environment / Runtime) Tj
+T*
+() Tj
+T*
+(- XAMPP or any Apache/PHP server) Tj
+T*
+(- Composer for dependency management) Tj
+T*
+(- Gmail SMTP or another SMTP provider) Tj
+T*
+() Tj
+T*
+(5. Why This Tech Stack Was Chosen) Tj
+T*
+() Tj
+T*
+(HTML) Tj
+T*
+() Tj
+T*
+(HTML is used to define the form structure. It is simple, browser-native, and enough for this) Tj
+T*
+(use case because the form UI is not complex.) Tj
+T*
+() Tj
+T*
+(CSS) Tj
+T*
+() Tj
+T*
+(CSS is used for styling the form with a glassmorphism-inspired look, gradients, spacing,) Tj
+T*
+(mobile responsiveness, and button states.) Tj
+T*
+() Tj
+T*
+(JavaScript) Tj
+T*
+() Tj
+T*
+(JavaScript improves user experience by validating input before submission, displaying inline) Tj
+T*
+(messages, and sending the form asynchronously using fetch\(\) without a page reload.) Tj
+T*
+() Tj
+T*
+(PHP) Tj
+T*
+() Tj
+T*
+(PHP is used because it integrates naturally with Apache/XAMPP, supports sessions easily, and) Tj
+T*
+(is well suited for form processing and email workflows.) Tj
+T*
+() Tj
+T*
+(PHPMailer) Tj
+T*
+() Tj
+T*
+(PHPMailer is used because sending email with SMTP is more reliable and configurable than) Tj
+T*
+(relying only on PHP's native mail\(\) function. It supports authentication, TLS, and better) Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 2 of 16) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Length 1385 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+(error handling.) Tj
+T*
+() Tj
+T*
+(Google reCAPTCHA) Tj
+T*
+() Tj
+T*
+(reCAPTCHA helps distinguish real users from bots. This reduces spam and automated misuse of) Tj
+T*
+(the contact form.) Tj
+T*
+() Tj
+T*
+(6. Project Structure) Tj
+T*
+() Tj
+T*
+(Current important files:) Tj
+T*
+() Tj
+T*
+(- index.php) Tj
+T*
+(- style.css) Tj
+T*
+(- script.js) Tj
+T*
+(- send.php) Tj
+T*
+(- config.php) Tj
+T*
+(- .env or .env.example) Tj
+T*
+(- vendor/autoload.php) Tj
+T*
+() Tj
+T*
+(File Responsibilities) Tj
+T*
+() Tj
+T*
+(#index.php) Tj
+T*
+() Tj
+T*
+(- starts the session) Tj
+T*
+(- loads configuration) Tj
+T*
+(- creates a CSRF token if one does not exist) Tj
+T*
+(- renders the form UI) Tj
+T*
+(- conditionally displays the reCAPTCHA widget) Tj
+T*
+(- includes CSS and JavaScript files) Tj
+T*
+() Tj
+T*
+(#style.css) Tj
+T*
+() Tj
+T*
+(- styles the page background) Tj
+T*
+(- styles the glass card container) Tj
+T*
+(- styles inputs, textarea, error text, and button) Tj
+T*
+(- adds responsive adjustments for small screens) Tj
+T*
+() Tj
+T*
+(#script.js) Tj
+T*
+() Tj
+T*
+(- intercepts form submission) Tj
+T*
+(- performs client-side validation) Tj
+T*
+(- checks whether reCAPTCHA is completed) Tj
+T*
+(- sends the form to send.php using fetch\(\)) Tj
+T*
+(- shows success or error status messages) Tj
+T*
+(- restores button state after completion) Tj
+T*
+() Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 3 of 16) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Length 1436 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+(#send.php) Tj
+T*
+() Tj
+T*
+(- starts the session) Tj
+T*
+(- loads environment configuration) Tj
+T*
+(- loads Composer autoloader if available) Tj
+T*
+(- performs rate limiting) Tj
+T*
+(- validates CSRF token) Tj
+T*
+(- checks honeypot field) Tj
+T*
+(- verifies reCAPTCHA when configured) Tj
+T*
+(- sanitizes and validates user input) Tj
+T*
+(- sends email using PHPMailer if available) Tj
+T*
+(- falls back to PHP mail\(\) if PHPMailer is unavailable) Tj
+T*
+(- returns response messages with proper HTTP status codes) Tj
+T*
+() Tj
+T*
+(#config.php) Tj
+T*
+() Tj
+T*
+(- reads key-value configuration from .env, .env.local, or .env.example) Tj
+T*
+(- loads those values into environment variables for runtime use) Tj
+T*
+() Tj
+T*
+(7. Architecture) Tj
+T*
+() Tj
+T*
+(This project uses a simple layered architecture.) Tj
+T*
+() Tj
+T*
+(1. Presentation Layer) Tj
+T*
+() Tj
+T*
+(Handled by:) Tj
+T*
+() Tj
+T*
+(- index.php) Tj
+T*
+(- style.css) Tj
+T*
+(- script.js) Tj
+T*
+() Tj
+T*
+(This layer is responsible for user interaction, form layout, and frontend validation.) Tj
+T*
+() Tj
+T*
+(2. Application / Processing Layer) Tj
+T*
+() Tj
+T*
+(Handled by:) Tj
+T*
+() Tj
+T*
+(- send.php) Tj
+T*
+() Tj
+T*
+(This layer is responsible for business logic such as request validation, abuse prevention,) Tj
+T*
+(and email sending.) Tj
+T*
+() Tj
+T*
+(3. Configuration Layer) Tj
+T*
+() Tj
+T*
+(Handled by:) Tj
+T*
+() Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 4 of 16) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Length 1238 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+(- config.php) Tj
+T*
+(- .env) Tj
+T*
+() Tj
+T*
+(This layer separates sensitive values from source code. Examples include SMTP credentials) Tj
+T*
+(and reCAPTCHA keys.) Tj
+T*
+() Tj
+T*
+(4. External Service Layer) Tj
+T*
+() Tj
+T*
+(Includes:) Tj
+T*
+() Tj
+T*
+(- Gmail SMTP or any SMTP provider) Tj
+T*
+(- Google reCAPTCHA API) Tj
+T*
+() Tj
+T*
+(This layer provides email delivery and bot verification.) Tj
+T*
+() Tj
+T*
+(8. High-Level Flow) Tj
+T*
+() Tj
+T*
+(Step 1: User opens the page) Tj
+T*
+() Tj
+T*
+(The browser requests index.php.) Tj
+T*
+() Tj
+T*
+(index.php:) Tj
+T*
+() Tj
+T*
+(- starts a session) Tj
+T*
+(- loads environment values) Tj
+T*
+(- generates a CSRF token if needed) Tj
+T*
+(- checks whether RECAPTCHA_SITE_KEY exists) Tj
+T*
+(- renders the form) Tj
+T*
+() Tj
+T*
+(Step 2: User fills the form) Tj
+T*
+() Tj
+T*
+(The user enters:) Tj
+T*
+() Tj
+T*
+(- name) Tj
+T*
+(- email) Tj
+T*
+(- subject) Tj
+T*
+(- message) Tj
+T*
+() Tj
+T*
+(If reCAPTCHA is configured, the checkbox is shown.) Tj
+T*
+() Tj
+T*
+(Step 3: Client-side validation) Tj
+T*
+() Tj
+T*
+(When the submit button is clicked, script.js:) Tj
+T*
+() Tj
+T*
+(- prevents normal form submission) Tj
+T*
+(- validates field lengths) Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 5 of 16) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Length 1692 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+(- validates email format) Tj
+T*
+(- shows inline field errors) Tj
+T*
+(- checks that reCAPTCHA is solved when enabled) Tj
+T*
+() Tj
+T*
+(If validation fails, the request is not sent.) Tj
+T*
+() Tj
+T*
+(Step 4: AJAX submission) Tj
+T*
+() Tj
+T*
+(If validation passes, JavaScript sends the form data to send.php using fetch\(\) and FormData.) Tj
+T*
+() Tj
+T*
+(This improves usability because the page does not reload.) Tj
+T*
+() Tj
+T*
+(Step 5: Server-side security checks) Tj
+T*
+() Tj
+T*
+(send.php receives the POST request and performs checks in this order:) Tj
+T*
+() Tj
+T*
+(1. rate limiting) Tj
+T*
+(2. CSRF validation) Tj
+T*
+(3. honeypot validation) Tj
+T*
+(4. CAPTCHA verification) Tj
+T*
+(5. input sanitization and validation) Tj
+T*
+() Tj
+T*
+(This order is useful because cheap checks are done first before expensive external API) Tj
+T*
+(calls.) Tj
+T*
+() Tj
+T*
+(Step 6: Email sending) Tj
+T*
+() Tj
+T*
+(After validation:) Tj
+T*
+() Tj
+T*
+(- if PHPMailer and SMTP credentials are available, the app sends email through SMTP) Tj
+T*
+(- otherwise it attempts fallback delivery using PHP mail\(\)) Tj
+T*
+() Tj
+T*
+(Step 7: Response to frontend) Tj
+T*
+() Tj
+T*
+(The server returns a plain text success or error message along with an HTTP status code.) Tj
+T*
+() Tj
+T*
+(script.js reads the response and updates the status area in the UI.) Tj
+T*
+() Tj
+T*
+(9. Detailed Security Features) Tj
+T*
+() Tj
+T*
+(A. CSRF Protection) Tj
+T*
+() Tj
+T*
+(CSRF means Cross-Site Request Forgery. It happens when an attacker tricks a logged-in user) Tj
+T*
+(or session-holding browser into submitting an unwanted request.) Tj
+T*
+() Tj
+T*
+(Implementation:) Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 6 of 16) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Length 1585 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+() Tj
+T*
+(- index.php creates a random session token using random_bytes\(32\)) Tj
+T*
+(- the token is stored in $_SESSION['token']) Tj
+T*
+(- the token is also inserted into a hidden form field) Tj
+T*
+(- send.php verifies the submitted token using hash_equals\(\)) Tj
+T*
+() Tj
+T*
+(Why it matters:) Tj
+T*
+() Tj
+T*
+(- only forms generated by the application should submit successfully) Tj
+T*
+(- helps prevent forged cross-site submissions) Tj
+T*
+() Tj
+T*
+(B. Honeypot Anti-Bot Field) Tj
+T*
+() Tj
+T*
+(A honeypot is a hidden field that human users do not fill, but bots often do.) Tj
+T*
+() Tj
+T*
+(Implementation:) Tj
+T*
+() Tj
+T*
+(- the form contains a hidden text field named website) Tj
+T*
+(- CSS places it off screen) Tj
+T*
+(- if send.php sees any value in this field, it rejects the request) Tj
+T*
+() Tj
+T*
+(Why it matters:) Tj
+T*
+() Tj
+T*
+(- blocks simple bots at almost zero cost) Tj
+T*
+() Tj
+T*
+(C. Rate Limiting) Tj
+T*
+() Tj
+T*
+(Rate limiting prevents repeated rapid submissions.) Tj
+T*
+() Tj
+T*
+(Implementation:) Tj
+T*
+() Tj
+T*
+(- the last submission time is stored in $_SESSION['last_submit']) Tj
+T*
+(- if the next request comes within 30 seconds, the server rejects it with HTTP 429) Tj
+T*
+() Tj
+T*
+(Why it matters:) Tj
+T*
+() Tj
+T*
+(- reduces spam) Tj
+T*
+(- lowers server load) Tj
+T*
+(- discourages brute-force or repeated abuse) Tj
+T*
+() Tj
+T*
+(D. Google reCAPTCHA) Tj
+T*
+() Tj
+T*
+(reCAPTCHA protects against automated bots using a challenge-response system.) Tj
+T*
+() Tj
+T*
+(Implementation:) Tj
+T*
+() Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 7 of 16) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Length 1522 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+(- if RECAPTCHA_SITE_KEY exists, index.php renders the widget) Tj
+T*
+(- if RECAPTCHA_SECRET_KEY exists, send.php verifies the token using Google API) Tj
+T*
+() Tj
+T*
+(Why it matters:) Tj
+T*
+() Tj
+T*
+(- stronger bot detection than only frontend checks) Tj
+T*
+(- especially useful for public forms) Tj
+T*
+() Tj
+T*
+(E. Input Validation and Sanitization) Tj
+T*
+() Tj
+T*
+(Validation is done on both client and server.) Tj
+T*
+() Tj
+T*
+(Client-side checks:) Tj
+T*
+() Tj
+T*
+(- name must be at least 2 characters) Tj
+T*
+(- email must match a pattern) Tj
+T*
+(- subject must be at least 3 characters) Tj
+T*
+(- message must be at least 10 characters) Tj
+T*
+() Tj
+T*
+(Server-side checks:) Tj
+T*
+() Tj
+T*
+(- trims all fields) Tj
+T*
+(- sanitizes email) Tj
+T*
+(- validates email with FILTER_VALIDATE_EMAIL) Tj
+T*
+(- validates field lengths again) Tj
+T*
+() Tj
+T*
+(Why both are needed:) Tj
+T*
+() Tj
+T*
+(- client-side validation improves user experience) Tj
+T*
+(- server-side validation is mandatory because client-side checks can be bypassed) Tj
+T*
+() Tj
+T*
+(F. Secure Error Handling) Tj
+T*
+() Tj
+T*
+(The project uses a helper function:) Tj
+T*
+() Tj
+T*
+(- fail\(string $message, int $statusCode = 400\)) Tj
+T*
+() Tj
+T*
+(This function:) Tj
+T*
+() Tj
+T*
+(- sets the HTTP status code) Tj
+T*
+(- exits with a controlled message) Tj
+T*
+() Tj
+T*
+(Why it matters:) Tj
+T*
+() Tj
+T*
+(- keeps error responses consistent) Tj
+T*
+(- avoids exposing unnecessary internal details) Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 8 of 16) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Length 1299 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+(- helps the frontend distinguish success from failure) Tj
+T*
+() Tj
+T*
+(10. Session Usage) Tj
+T*
+() Tj
+T*
+(Sessions are used for two important values:) Tj
+T*
+() Tj
+T*
+(- token for CSRF protection) Tj
+T*
+(- last_submit for rate limiting) Tj
+T*
+() Tj
+T*
+(The session is started in:) Tj
+T*
+() Tj
+T*
+(- index.php) Tj
+T*
+(- send.php) Tj
+T*
+() Tj
+T*
+(This makes session-backed request protection possible across page render and form) Tj
+T*
+(submission.) Tj
+T*
+() Tj
+T*
+(11. Form Fields) Tj
+T*
+() Tj
+T*
+(The form contains:) Tj
+T*
+() Tj
+T*
+(- name) Tj
+T*
+(- email) Tj
+T*
+(- subject) Tj
+T*
+(- message) Tj
+T*
+(- hidden CSRF token) Tj
+T*
+(- hidden honeypot field) Tj
+T*
+(- optional reCAPTCHA widget) Tj
+T*
+() Tj
+T*
+(Each visible field has a matching error <span> for inline validation feedback.) Tj
+T*
+() Tj
+T*
+(12. UI / UX Design) Tj
+T*
+() Tj
+T*
+(The design aims to look modern while remaining simple.) Tj
+T*
+() Tj
+T*
+(Key choices:) Tj
+T*
+() Tj
+T*
+(- full-screen gradient background) Tj
+T*
+(- centered glass-style card) Tj
+T*
+(- soft translucent input fields) Tj
+T*
+(- hover and disabled states for button) Tj
+T*
+(- inline error messages) Tj
+T*
+(- responsive width handling) Tj
+T*
+() Tj
+T*
+(User experience improvements:) Tj
+T*
+() Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 9 of 16) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Length 1491 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+(- no page reload on submit) Tj
+T*
+(- clear validation messages) Tj
+T*
+(- loading state using Sending...) Tj
+T*
+(- success/error message area with ARIA live region) Tj
+T*
+() Tj
+T*
+(13. Accessibility Considerations) Tj
+T*
+() Tj
+T*
+(Current accessibility-related details:) Tj
+T*
+() Tj
+T*
+(- each input has a label) Tj
+T*
+(- status area uses role="status" and aria-live="polite") Tj
+T*
+(- honeypot field uses aria-hidden="true") Tj
+T*
+() Tj
+T*
+(Possible future improvements:) Tj
+T*
+() Tj
+T*
+(- connect labels explicitly with for attributes) Tj
+T*
+(- improve color contrast further) Tj
+T*
+(- add keyboard focus enhancements for CAPTCHA block) Tj
+T*
+() Tj
+T*
+(14. Email Sending Logic) Tj
+T*
+() Tj
+T*
+(The application supports two delivery modes.) Tj
+T*
+() Tj
+T*
+(Mode 1: PHPMailer + SMTP) Tj
+T*
+() Tj
+T*
+(Used when:) Tj
+T*
+() Tj
+T*
+(- vendor/autoload.php exists) Tj
+T*
+(- PHPMailer class is available) Tj
+T*
+(- SMTP_USER and SMTP_PASS are configured) Tj
+T*
+() Tj
+T*
+(Flow:) Tj
+T*
+() Tj
+T*
+(- load PHPMailer through Composer autoloader) Tj
+T*
+(- set SMTP host, port, encryption, username, and password) Tj
+T*
+(- set sender, recipient, and reply-to) Tj
+T*
+(- send HTML and plain text versions) Tj
+T*
+() Tj
+T*
+(Advantages:) Tj
+T*
+() Tj
+T*
+(- authenticated delivery) Tj
+T*
+(- more reliable than native mail) Tj
+T*
+(- works well with Gmail and hosted SMTP services) Tj
+T*
+() Tj
+T*
+(Mode 2: PHP mail\(\) fallback) Tj
+T*
+() Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 10 of 16) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Length 1241 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+(Used when PHPMailer is unavailable.) Tj
+T*
+() Tj
+T*
+(Advantages:) Tj
+T*
+() Tj
+T*
+(- keeps the app functional in simple environments) Tj
+T*
+() Tj
+T*
+(Limitations:) Tj
+T*
+() Tj
+T*
+(- depends on server mail configuration) Tj
+T*
+(- less reliable on local Windows environments) Tj
+T*
+() Tj
+T*
+(15. Configuration Management) Tj
+T*
+() Tj
+T*
+(Sensitive values are not hardcoded directly in the main logic files. Instead, they are read) Tj
+T*
+(from environment-style files.) Tj
+T*
+() Tj
+T*
+(Supported config sources:) Tj
+T*
+() Tj
+T*
+(- .env) Tj
+T*
+(- .env.local) Tj
+T*
+(- .env.example) Tj
+T*
+() Tj
+T*
+(Important configuration variables:) Tj
+T*
+() Tj
+T*
+(- CONTACT_TO) Tj
+T*
+(- SMTP_HOST) Tj
+T*
+(- SMTP_PORT) Tj
+T*
+(- SMTP_SECURE) Tj
+T*
+(- SMTP_USER) Tj
+T*
+(- SMTP_PASS) Tj
+T*
+(- RECAPTCHA_SITE_KEY) Tj
+T*
+(- RECAPTCHA_SECRET_KEY) Tj
+T*
+() Tj
+T*
+(Why this is good:) Tj
+T*
+() Tj
+T*
+(- easier deployment) Tj
+T*
+(- easier local testing) Tj
+T*
+(- avoids editing source code for each environment) Tj
+T*
+() Tj
+T*
+(16. Dependency Management) Tj
+T*
+() Tj
+T*
+(Composer is used to install PHPMailer.) Tj
+T*
+() Tj
+T*
+(Command:) Tj
+T*
+() Tj
+T*
+(composer require phpmailer/phpmailer) Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 11 of 16) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Length 1177 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+() Tj
+T*
+(This creates:) Tj
+T*
+() Tj
+T*
+(- composer.json) Tj
+T*
+(- composer.lock) Tj
+T*
+(- vendor/) Tj
+T*
+(- vendor/autoload.php) Tj
+T*
+() Tj
+T*
+(Why Composer is important:) Tj
+T*
+() Tj
+T*
+(- standard PHP dependency management) Tj
+T*
+(- easy version control of libraries) Tj
+T*
+(- autoloading support) Tj
+T*
+() Tj
+T*
+(17. External Integrations) Tj
+T*
+() Tj
+T*
+(Google reCAPTCHA) Tj
+T*
+() Tj
+T*
+(Used to verify human interaction.) Tj
+T*
+() Tj
+T*
+(Requirements:) Tj
+T*
+() Tj
+T*
+(- RECAPTCHA_SITE_KEY) Tj
+T*
+(- RECAPTCHA_SECRET_KEY) Tj
+T*
+(- valid allowed domains in Google reCAPTCHA admin) Tj
+T*
+() Tj
+T*
+(SMTP Provider) Tj
+T*
+() Tj
+T*
+(Used for actual email transmission.) Tj
+T*
+() Tj
+T*
+(Possible providers:) Tj
+T*
+() Tj
+T*
+(- Gmail SMTP) Tj
+T*
+(- Hostinger SMTP) Tj
+T*
+(- Outlook SMTP) Tj
+T*
+(- custom domain SMTP) Tj
+T*
+() Tj
+T*
+(18. Folder / Request Architecture Summary) Tj
+T*
+() Tj
+T*
+(Simple flow summary:) Tj
+T*
+() Tj
+T*
+(Browser -> index.php -> script.js -> send.php -> PHPMailer / reCAPTCHA API / SMTP server) Tj
+T*
+() Tj
+T*
+(Expanded view:) Tj
+T*
+() Tj
+T*
+(1. Browser requests index.php) Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 12 of 16) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Length 1871 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+(2. PHP builds page and CSRF token) Tj
+T*
+(3. User fills form) Tj
+T*
+(4. JavaScript validates and sends POST to send.php) Tj
+T*
+(5. PHP runs abuse protection and validation) Tj
+T*
+(6. PHP contacts Google reCAPTCHA if enabled) Tj
+T*
+(7. PHP sends message through PHPMailer SMTP or fallback mail\(\)) Tj
+T*
+(8. PHP returns text response) Tj
+T*
+(9. JavaScript updates the UI) Tj
+T*
+() Tj
+T*
+(19. Strengths of the Project) Tj
+T*
+() Tj
+T*
+(- small and easy to understand) Tj
+T*
+(- uses layered validation) Tj
+T*
+(- has multiple anti-bot protections) Tj
+T*
+(- supports SMTP mail delivery) Tj
+T*
+(- separates config from code) Tj
+T*
+(- responsive UI) Tj
+T*
+(- suitable for portfolios and small business websites) Tj
+T*
+() Tj
+T*
+(20. Limitations of the Current Project) Tj
+T*
+() Tj
+T*
+(- no database logging of submissions) Tj
+T*
+(- no dashboard or admin panel) Tj
+T*
+(- rate limiting is session-based, not IP- or database-based) Tj
+T*
+(- no attachment support) Tj
+T*
+(- no message history) Tj
+T*
+(- CAPTCHA verification currently uses file_get_contents\(\) instead of cURL) Tj
+T*
+(- .env.example fallback is convenient for development but not ideal for strict production) Tj
+T*
+(setups) Tj
+T*
+() Tj
+T*
+(21. Possible Future Enhancements) Tj
+T*
+() Tj
+T*
+(- store submissions in MySQL) Tj
+T*
+(- build admin panel for viewing messages) Tj
+T*
+(- stronger rate limiting using IP and database or Redis) Tj
+T*
+(- add cURL-based reCAPTCHA verification) Tj
+T*
+(- add server-side logging and monitoring) Tj
+T*
+(- add input escaping and templating improvements) Tj
+T*
+(- support multiple recipients) Tj
+T*
+(- add dark/light theme switch) Tj
+T*
+(- add unit and integration tests) Tj
+T*
+() Tj
+T*
+(22. Why Both Frontend and Backend Validation Are Needed) Tj
+T*
+() Tj
+T*
+(This is an important viva point.) Tj
+T*
+() Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 13 of 16) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Length 1425 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+(Frontend validation:) Tj
+T*
+() Tj
+T*
+(- improves user experience) Tj
+T*
+(- gives instant feedback) Tj
+T*
+(- reduces unnecessary server requests) Tj
+T*
+() Tj
+T*
+(Backend validation:) Tj
+T*
+() Tj
+T*
+(- is the actual security layer) Tj
+T*
+(- cannot be skipped safely) Tj
+T*
+(- protects against manipulated requests sent outside the browser) Tj
+T*
+() Tj
+T*
+(Conclusion:) Tj
+T*
+() Tj
+T*
+(Frontend validation is for usability. Backend validation is for trust and security.) Tj
+T*
+() Tj
+T*
+(23. HTTP Status Codes Used) Tj
+T*
+() Tj
+T*
+(The backend returns meaningful response codes:) Tj
+T*
+() Tj
+T*
+(- 400 for bad request type errors) Tj
+T*
+(- 403 for invalid CSRF request) Tj
+T*
+(- 422 for validation failures) Tj
+T*
+(- 429 for rate limit exceeded) Tj
+T*
+(- 500 for configuration or delivery failures) Tj
+T*
+() Tj
+T*
+(Why this matters:) Tj
+T*
+() Tj
+T*
+(- improves API clarity) Tj
+T*
+(- helps debugging) Tj
+T*
+(- lets frontend distinguish classes of failures) Tj
+T*
+() Tj
+T*
+(24. Deployment Overview) Tj
+T*
+() Tj
+T*
+(For deployment, the project needs:) Tj
+T*
+() Tj
+T*
+(- a PHP-capable server) Tj
+T*
+(- Composer-installed dependencies) Tj
+T*
+(- SMTP credentials) Tj
+T*
+(- HTTPS) Tj
+T*
+(- correct reCAPTCHA domain settings) Tj
+T*
+() Tj
+T*
+(Typical deployment flow:) Tj
+T*
+() Tj
+T*
+(1. upload files to server) Tj
+T*
+(2. install dependencies with Composer) Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 14 of 16) Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Length 2115 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+(3. create .env) Tj
+T*
+(4. configure SMTP and reCAPTCHA) Tj
+T*
+(5. test the form end to end) Tj
+T*
+() Tj
+T*
+(25. Sample Viva Explanation) Tj
+T*
+() Tj
+T*
+(If asked "What does your project do?") Tj
+T*
+() Tj
+T*
+(You can answer:) Tj
+T*
+() Tj
+T*
+("This project is a secure contact form web application built with PHP, JavaScript, HTML, and) Tj
+T*
+(CSS. It allows users to submit inquiries from a website, validates them on both client and) Tj
+T*
+(server, protects the endpoint using CSRF token, honeypot, rate limiting, and Google) Tj
+T*
+(reCAPTCHA, and sends the final message through SMTP using PHPMailer.") Tj
+T*
+() Tj
+T*
+(If asked "Why did you use PHPMailer?") Tj
+T*
+() Tj
+T*
+(You can answer:) Tj
+T*
+() Tj
+T*
+("PHPMailer provides reliable SMTP-based email sending with authentication and TLS support.) Tj
+T*
+(It is more dependable than native PHP mail for real-world deployment.") Tj
+T*
+() Tj
+T*
+(If asked "What security features are implemented?") Tj
+T*
+() Tj
+T*
+(You can answer:) Tj
+T*
+() Tj
+T*
+("The project includes CSRF protection, a honeypot field, session-based rate limiting,) Tj
+T*
+(optional Google reCAPTCHA, client-side and server-side validation, and controlled error) Tj
+T*
+(handling with HTTP status codes.") Tj
+T*
+() Tj
+T*
+(If asked "What is the architecture?") Tj
+T*
+() Tj
+T*
+(You can answer:) Tj
+T*
+() Tj
+T*
+("It follows a simple layered structure. The presentation layer is handled by index.php, CSS,) Tj
+T*
+(and JavaScript. The processing layer is handled by send.php. Configuration is separated into) Tj
+T*
+(config.php and environment files. External services include Google reCAPTCHA and SMTP.") Tj
+T*
+() Tj
+T*
+(26. Short Viva Revision Points) Tj
+T*
+() Tj
+T*
+(- It is a lightweight PHP contact form project.) Tj
+T*
+(- No database is used in the current version.) Tj
+T*
+(- index.php renders the form and creates the CSRF token.) Tj
+T*
+(- script.js validates data and submits asynchronously.) Tj
+T*
+(- send.php handles validation, security checks, and email sending.) Tj
+T*
+(- config.php loads environment variables.) Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 15 of 16) Tj
+ET
+endstream
+endobj
+17 0 obj
+<< /Length 810 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+14 TL
+(- PHPMailer is used for SMTP.) Tj
+T*
+(- reCAPTCHA is optional and enabled through config.) Tj
+T*
+(- Sessions are used for CSRF and rate limiting.) Tj
+T*
+(- The app returns proper HTTP response codes for errors.) Tj
+T*
+() Tj
+T*
+(27. Conclusion) Tj
+T*
+() Tj
+T*
+(This project demonstrates how a small web form can still follow secure development) Tj
+T*
+(practices. Even though the application is compact, it uses layered validation, configurable) Tj
+T*
+(infrastructure, and multiple protection mechanisms. It is a strong example of a practical) Tj
+T*
+(mini web application that is easy to explain in a viva because every file has a clear) Tj
+T*
+(responsibility and every feature supports either usability, security, or reliability.) Tj
+ET
+BT
+/F1 10 Tf
+260 25 Td
+(Page 16 of 16) Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Pages /Kids [19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R 30 0 R 31 0 R 32 0 R 33 0 R 34 0 R] /Count 16 >>
+endobj
+19 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+20 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 3 0 R >>
+endobj
+21 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+22 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 5 0 R >>
+endobj
+23 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 6 0 R >>
+endobj
+24 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 7 0 R >>
+endobj
+25 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 8 0 R >>
+endobj
+26 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 9 0 R >>
+endobj
+27 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 10 0 R >>
+endobj
+28 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 11 0 R >>
+endobj
+29 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 12 0 R >>
+endobj
+30 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 13 0 R >>
+endobj
+31 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 14 0 R >>
+endobj
+32 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 15 0 R >>
+endobj
+33 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 16 0 R >>
+endobj
+34 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 17 0 R >>
+endobj
+35 0 obj
+<< /Type /Catalog /Pages 18 0 R >>
+endobj
+xref
+0 36
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000002102 00000 n 
+0000003762 00000 n 
+0000005199 00000 n 
+0000006687 00000 n 
+0000007977 00000 n 
+0000009721 00000 n 
+0000011358 00000 n 
+0000012932 00000 n 
+0000014284 00000 n 
+0000015828 00000 n 
+0000017122 00000 n 
+0000018352 00000 n 
+0000020276 00000 n 
+0000021754 00000 n 
+0000023922 00000 n 
+0000024784 00000 n 
+0000024949 00000 n 
+0000025077 00000 n 
+0000025205 00000 n 
+0000025333 00000 n 
+0000025461 00000 n 
+0000025589 00000 n 
+0000025717 00000 n 
+0000025845 00000 n 
+0000025973 00000 n 
+0000026102 00000 n 
+0000026231 00000 n 
+0000026360 00000 n 
+0000026489 00000 n 
+0000026618 00000 n 
+0000026747 00000 n 
+0000026876 00000 n 
+0000027005 00000 n 
+trailer
+<< /Size 36 /Root 35 0 R >>
+startxref
+27056
+%%EOF
